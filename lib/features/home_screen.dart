@@ -152,15 +152,15 @@ class _HomeViewState extends ConsumerState<HomeView> {
                   final progress = state.progress;
                   final doneToday = progress?.isDailyCompletedOn(now) ?? false;
                   final streak = progress?.dailyStreak ?? 0;
+                  final streakTag = streak > 0 ? ' • ${streak}d 🔥' : '';
                   final label = doneToday
-                      ? 'Daily Challenge • Done${streak > 0 ? ' (${streak}d)' : ''}'
-                      : streak > 0
-                      ? 'Daily Challenge • ${streak}d Streak'
-                      : 'Daily Challenge';
+                      ? '✓ Daily Challenge$streakTag'
+                      : 'Daily Challenge$streakTag';
                   return TangibleButton(
                     text: label,
                     isSecondary: true,
-                    onPressed: state.isLoading
+                    textColor: doneToday ? AppColors.subtext : null,
+                    onPressed: (state.isLoading || doneToday)
                         ? null
                         : () async {
                             await Navigator.push(

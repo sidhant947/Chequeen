@@ -964,12 +964,21 @@ class _ChequeenCellState extends State<ChequeenCell>
     }
 
     if (widget.regionPiece != null) {
-      return SizedBox.square(
-        dimension: cellSize * 0.52,
-        child: FittedBox(
-          child: Text(
-            widget.regionPiece!.glyph,
-            style: TextStyle(height: 1.0, color: fg.withValues(alpha: 0.28)),
+      return Align(
+        alignment: Alignment.topLeft,
+        child: Padding(
+          padding: EdgeInsets.all((cellSize * 0.06).clamp(2.0, 4.0)),
+          child: SizedBox.square(
+            dimension: (cellSize * 0.34).clamp(13.0, 24.0),
+            child: FittedBox(
+              child: Text(
+                widget.regionPiece!.glyph,
+                style: TextStyle(
+                  height: 1.0,
+                  color: fg.withValues(alpha: 0.72),
+                ),
+              ),
+            ),
           ),
         ),
       );

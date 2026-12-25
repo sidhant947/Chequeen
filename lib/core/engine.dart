@@ -42,7 +42,7 @@ class CellRules {
     var r = fr + sr;
     var c = fc + sc;
     while (r != tr || c != tc) {
-      if (walls[r][c] || board[r][c] != CellState.empty) return false;
+      if (walls[r][c] || pieceTypeOf(board[r][c]) != null) return false;
       r += sr;
       c += sc;
     }

@@ -350,6 +350,7 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
       await loadRandomLevel(
         state.randomDifficulty ?? '5x5',
         seed: state.randomSeed,
+        isDaily: state.isDaily,
       );
     } else {
       await progressRepository.clearInProgress();
